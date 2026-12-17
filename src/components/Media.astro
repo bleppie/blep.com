@@ -1,6 +1,8 @@
 ---
 // Shows one item from a page's `content:` list: an image, a GIF, or a video.
 // Videos play right where they are; clicking an image does nothing.
+// A `caption:` isn't shown on the page; it's used as the picture's description
+// for screen readers and search engines.
 import { Image } from 'astro:assets';
 import { withBase, type Page } from '../lib';
 
@@ -27,5 +29,4 @@ const widths = [600, 1200, 1800, 2400];
   {'vimeo' in item && (
     <div class="video"><iframe src={`https://player.vimeo.com/video/${item.vimeo}?dnt=1`} title={alt} loading="lazy" allowfullscreen></iframe></div>
   )}
-  {'caption' in item && item.caption && <figcaption>{item.caption}</figcaption>}
 </figure>

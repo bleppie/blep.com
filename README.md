@@ -37,7 +37,7 @@ content:                         # the pictures and videos, top to bottom
   - image: "./Worms-01.jpg"      # the first one is shown large
   - image: "./Worms-02.jpg"      # the rest are shown two per row
   - image: "./Namaste-Feldman.jpg"
-    caption: "Installed at Ronald Feldman Fine Arts, NY"   # optional
+    caption: "Installed at Ronald Feldman Fine Arts, NY"   # optional, not shown; describes the picture for screen readers
   - vimeo: "13525868"            # or  - youtube: "bDNQlq_-6v4"
   - gif: "/files/animation.gif"  # animated GIFs live in public/files/
 ---

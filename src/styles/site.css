@@ -25,7 +25,7 @@
   /* ---- Layout ---- */
   --side-margin:  clamp(16px, 4vw, 56px);  /* space at the left/right edges of the window */
   --gap:          24px;      /* space between pictures */
-  --text-width:   720px;     /* text blocks never get wider than this, for easy reading */
+  --text-width:   none;      /* widest a text block can get; "none" = edge to edge, or e.g. 720px */
 
   /* ---- Picture shapes in the two-column grids (width / height) ----
      Pictures are cropped to these shapes so every row lines up. */
@@ -71,10 +71,14 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0; }
 
 
 /* ---- Page frame: header, menu, footer ---- */
-.page { padding: 32px var(--side-margin) 24px; }
+.page { padding: 0 var(--side-margin) 24px; }
 .site-header {
   display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px;
-  margin-bottom: 48px;
+  justify-content: space-between;   /* name on the left, menu on the right */
+  position: sticky; top: 0; z-index: 10;   /* stays at the top while you scroll */
+  background: var(--background);
+  padding: 24px 0 20px;
+  margin-bottom: 28px;
 }
 .logo {
   font-family: var(--heading-font); text-transform: uppercase;
@@ -102,7 +106,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0; }
 /* ---- Pictures and videos ---- */
 .media { margin: 0; }
 .media img { width: 100%; }
-.media figcaption, .tile .caption {
+.tile .caption {
   display: block; margin-top: 8px;
   font-size: 14px; color: var(--text-muted);
 }
@@ -164,8 +168,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0; }
 
 /* ---- Phones and narrow windows: one column ---- */
 @media (max-width: 720px) {
-  .page { padding-top: 20px; }
-  .site-header { margin-bottom: 28px; }
+  .site-header { padding: 14px 0 12px; margin-bottom: 16px; }
   .two-col { grid-template-columns: 1fr; }
   .two-col .wide img { aspect-ratio: var(--tile-shape); }
 }
