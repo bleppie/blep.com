@@ -1,23 +1,28 @@
 ---
+// The grid of pictures linking to the works inside a section or series,
+// two per row, each with its title underneath. A series gets a full-width picture.
 import { Image } from 'astro:assets';
 import { url, childrenOf, type Page } from '../lib';
+
 interface Props { pages: Page[]; slug: string }
 const { pages, slug } = Astro.props;
 const kids = childrenOf(pages, slug);
 ---
 {kids.length > 0 && (
-  <ul class="child-grid">
-    {kids.map((k) => {
-      const isSeries = childrenOf(pages, k.data.slug).length > 0;
+  <ul class="two-col">
+    {kids.map((kid) => {
+      const isSeries = childrenOf(pages, kid.data.slug).length > 0;
       return (
-        <li class={isSeries ? 'series' : ''}>
-          <a href={url(k.data.slug)}>
-            {k.data.thumb
-              ? <Image src={k.data.thumb} alt="" widths={isSeries ? [920, 1840] : [280, 560]} sizes={isSeries ? '920px' : '280px'} />
+        <li class:list={['tile', { wide: isSeries }]}>
+          <a href={url(kid.data.slug)}>
+            {kid.data.thumb
+              ? <Image src={kid.data.thumb} alt={kid.data.title} widths={[600, 1200, 1800, 2400]}
+                       sizes={isSeries ? '100vw' : '(max-width: 720px) 100vw, 50vw'} />
               : <span class="no-thumb" />}
-            <span class="label">{k.data.title}</span>
+            <span class="caption">{kid.data.title}</span>
           </a>
-        </li>);
+        </li>
+      );
     })}
   </ul>
 )}

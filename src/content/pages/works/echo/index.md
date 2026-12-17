@@ -7,11 +7,10 @@ thumb: "./Echo-71-02.jpg"
 content:
   - youtube: "l1oRduxAUcw"
   - image: "./Echo-71-02.jpg"
-  - gallery:
-      - image: "./Echo-05.jpg"
-        caption: "Echo - Fireplace"
-      - image: "./Echo-09.jpg"
-        caption: "Echo - Window"
+  - image: "./Echo-05.jpg"
+    caption: "Echo - Fireplace"
+  - image: "./Echo-09.jpg"
+    caption: "Echo - Window"
 ---
 
 From Miranda Lash, curator of contemporary art at the [Speed Museum](http://www.speedmuseum.org/):

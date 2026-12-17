@@ -7,10 +7,9 @@ year: 2007
 thumb: "./Drift-Wall-UMass-04.jpg"
 content:
   - image: "./Drift-Wall-UMass-04.jpg"
-  - gallery:
-      - image: "./Drift-Wall-UMass-03.jpg"
-      - image: "./Drift-Wall-UMass-02.jpg"
-      - image: "./Drift-Wall-UMass-01.jpg"
+  - image: "./Drift-Wall-UMass-03.jpg"
+  - image: "./Drift-Wall-UMass-02.jpg"
+  - image: "./Drift-Wall-UMass-01.jpg"
 ---
 
 A wall of drifting panels that react to viewers' gazes. The shapes on each panel slowly drift upwards, changing their look and behavior as they cross the membrane between panels. When a viewer looks at a particular column, the shapes on that column slow their movement and begin to slide down, rather than up, the wall. When the viewer looks away, the shapes revert to their upward drift.

@@ -16,8 +16,9 @@ src/content/pages/            ← all the content; the folder path is the URL
     index.md                  ←   its text and media list
     Worms-01.jpg              ←   its images, right next to it
 public/files/                 ← PDFs and animated GIFs, served as-is
-src/components/, src/pages/   ← templates (you rarely need these)
-src/styles/site.css           ← the look
+src/pages/[...slug].astro     ← the page layout (title, text, pictures)
+src/components/               ← the picture/video and grid pieces it uses
+src/styles/site.css           ← the look: colors, fonts, sizes at the top
 ```
 
 ## Editing a work
@@ -32,23 +33,32 @@ order: 10                        # position among its siblings (lower = earlier)
 media: "digital prints mounted in lightboxes"
 year: 2009
 thumb: "./Worms-01.jpg"          # picture used in the series / Artwork grid
-content:                         # the main column, top to bottom
-  - image: "./Worms-01.jpg"
-    half: true                   # optional: half width, so two sit side by side
-  - image: "./Worms-02.jpg"
-    half: true
-  - gallery:                     # grid of thumbnails that open large on click
-      - image: "./Namaste-Feldman.jpg"
-        caption: "Installed at Ronald Feldman Fine Arts, NY"
+content:                         # the pictures and videos, top to bottom
+  - image: "./Worms-01.jpg"      # the first one is shown large
+  - image: "./Worms-02.jpg"      # the rest are shown two per row
+  - image: "./Namaste-Feldman.jpg"
+    caption: "Installed at Ronald Feldman Fine Arts, NY"   # optional
   - vimeo: "13525868"            # or  - youtube: "bDNQlq_-6v4"
-  - text: |
-      Any **Markdown** text in the main column.
-  - divider: true
+  - gif: "/files/animation.gif"  # animated GIFs live in public/files/
 ---
 
-The text that appears in the right-hand column, in Markdown.
+The text shown above the pictures, in Markdown.
 *Italics*, **bold**, [links](/works/traces/).
 ```
+
+A **series** page (a folder with works inside it) is written the same way, but
+usually has just one item under `content:` (shown large); its works appear
+underneath, two per row, automatically.
+
+In the two-per-row grids, pictures are cropped to the same shape so rows line up.
+The shapes are set at the top of `src/styles/site.css`.
+
+## Changing the look
+
+All the colors, fonts, and sizes are in the **SETTINGS** block at the top of
+`src/styles/site.css`, each with a comment saying what it does. Change a value,
+save, and the preview updates. A few alternative color sets are listed just
+below it to paste in.
 
 Images can be full-size originals; the build makes small, fast versions automatically.
 If you misspell a field or reference an image that isn't there, the build fails

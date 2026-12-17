@@ -7,8 +7,7 @@ year: 2011
 thumb: "./Rapture.jpg"
 content:
   - vimeo: "33090617"
-  - gallery:
-      - image: "./Rapture.jpg"
+  - image: "./Rapture.jpg"
 ---
 
 One at a time, seven frogs fall from the top of a large wall. Individually and in groups they struggle to return, swimming up while cycling from tadpole to adult. Only when they stop struggling do they ascend. A large, patient frog glides across their paths, traversing the wall perpendicular to their exertions.

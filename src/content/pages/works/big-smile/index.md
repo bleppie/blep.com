@@ -7,8 +7,7 @@ year: 2003
 thumb: "./Big-Smile-042.jpg"
 content:
   - youtube: "SgruVmGw0sI"
-  - gallery:
-      - image: "./Big-Smile-042.jpg"
+  - image: "./Big-Smile-042.jpg"
 ---
 
 An archetypal smiley face blinks, looks at viewers, and smiles only when no one is looking directly at it. Viewers get a glimpse of the smile as they look away, but when they look back the smiley no longer smiles. The piece is mounted on a gallery window and can be seen from both sides, but interacts only with visitors outside the gallery.

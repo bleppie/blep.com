@@ -6,9 +6,8 @@ year: 2014
 thumb: "./Chunky-Frog-Time-0081.jpg"
 content:
   - image: "./Chunky-Frog-Time-0098.jpg"
-  - gallery:
-      - image: "./Chunky-Frog-Time-0081.jpg"
-      - image: "./Chunky-Frog-Time-0179.jpg"
+  - image: "./Chunky-Frog-Time-0081.jpg"
+  - image: "./Chunky-Frog-Time-0179.jpg"
 ---
 
 *Chunky Frog Time* is a generative art commissioned by Boston Cyberarts for the Boston Harbor Islands Welcome Center located on Boston's Rose Fitzgerald Kennedy Greenway.

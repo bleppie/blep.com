@@ -18,11 +18,22 @@ function rehypeBase() {
   return (tree) => { if (base) walk(tree); };
 }
 
+const oldDesignResearchPages = [
+  '/rd/', '/rd/all/', '/rd/asrt-body-assembly/', '/rd/asrt-timeline/', '/rd/brown-framework/',
+  '/rd/design-blocks/', '/rd/future-music-blender/', '/rd/iballs/', '/rd/junkyard-jumbotron/',
+  '/rd/lights-inclusion/', '/rd/merl-display/', '/rd/ntag-orb/', '/rd/robot-vision/',
+  '/rd/special-effects/', '/rd/special-effects/dinosaur-input-device/', '/rd/virtual-fish-tank/',
+];
+
 export default defineConfig({
   site: 'https://www.blep.com',
   base: base || '/',
   trailingSlash: 'always',
   markdown: { rehypePlugins: [rehypeBase] },
-  // The old "All" pages were duplicates of the section indexes.
-  redirects: { '/works/all/': `${base}/works/`, '/rd/all/': `${base}/rd/` },
+  redirects: {
+    // The old "All" page was a duplicate of the Artwork page.
+    '/works/all/': `${base}/works/`,
+    // The Design/Research section was removed; its old addresses go to Artwork.
+    ...Object.fromEntries(oldDesignResearchPages.map((p) => [p, `${base}/works/`])),
+  },
 });

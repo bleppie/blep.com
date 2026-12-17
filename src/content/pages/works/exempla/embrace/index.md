@@ -7,11 +7,10 @@ year: 2013
 thumb: "./Embrace-LCH-100.jpg"
 content:
   - image: "./Embrace-LCH-100.jpg"
-  - gallery:
-      - image: "./Embrace-LCH-113.jpg"
-      - image: "./Embrace-LCH-123.jpg"
-      - image: "./Embrace-LCH-126.jpg"
-      - image: "./Embrace-LCH-124.jpg"
+  - image: "./Embrace-LCH-113.jpg"
+  - image: "./Embrace-LCH-123.jpg"
+  - image: "./Embrace-LCH-126.jpg"
+  - image: "./Embrace-LCH-124.jpg"
   - gif: "/files/Embrace-LCH-Animation.gif"
 ---
 

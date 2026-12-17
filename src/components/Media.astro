@@ -1,0 +1,31 @@
+---
+// Shows one item from a page's `content:` list: an image, a GIF, or a video.
+// Videos play right where they are; clicking an image does nothing.
+import { Image } from 'astro:assets';
+import { withBase, type Page } from '../lib';
+
+interface Props {
+  item: Page['data']['content'][number];
+  alt: string;        // describes the picture for screen readers
+  large?: boolean;    // true = the big one at the top of the page
+}
+const { item, alt, large = false } = Astro.props;
+
+// Tells the browser roughly how wide the picture is shown, so it downloads a sensible size.
+const sizes = large ? '100vw' : '(max-width: 720px) 100vw, 50vw';
+const widths = [600, 1200, 1800, 2400];
+---
+<figure class:list={['media', { large }]}>
+  {'image' in item && (
+    <Image src={item.image} alt={item.caption || alt} sizes={sizes}
+           widths={widths.filter((w) => w <= item.image.width)} />
+  )}
+  {'gif' in item && <img src={withBase(item.gif)} alt={item.caption || alt} loading="lazy" />}
+  {'youtube' in item && (
+    <div class="video"><iframe src={`https://www.youtube-nocookie.com/embed/${item.youtube}`} title={alt} loading="lazy" allowfullscreen></iframe></div>
+  )}
+  {'vimeo' in item && (
+    <div class="video"><iframe src={`https://player.vimeo.com/video/${item.vimeo}?dnt=1`} title={alt} loading="lazy" allowfullscreen></iframe></div>
+  )}
+  {'caption' in item && item.caption && <figcaption>{item.caption}</figcaption>}
+</figure>

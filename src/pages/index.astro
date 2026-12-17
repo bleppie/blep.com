@@ -6,19 +6,17 @@ const home = (await allPages()).find((p) => p.data.slug === 'home')!;
 const { slides = [], sections = [] } = home.data;
 ---
 <Base title="Home">
-  <hr class="divider" />
   <div class="slideshow" aria-roledescription="carousel">
     <div class="slides">
       {slides.map((s, i) => (
         <a class="slide" href={withBase(s.link)}>
-          <Image src={s.image} alt={s.title} widths={[480, 960, 1920]} sizes="(max-width: 960px) 100vw, 920px" loading={i === 0 ? 'eager' : 'lazy'} />
+          <Image src={s.image} alt={s.title} widths={[800, 1600, 2400]} sizes="100vw" loading={i === 0 ? 'eager' : 'lazy'} />
           <span class="caption">{s.title}</span>
         </a>
       ))}
     </div>
     <div class="dots">{slides.map((s, i) => <button aria-label={`Show ${s.title}`} data-i={i}></button>)}</div>
   </div>
-  <hr class="divider" />
   <ul class="sections">
     {sections.map((s) => <li><h2><a href={withBase(s.link)}>{s.title}</a></h2><p>{s.blurb}</p></li>)}
   </ul>

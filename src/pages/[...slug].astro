@@ -1,51 +1,60 @@
 ---
+// The template for every page except Home.
+//
+// An artwork page:  title → text → first picture/video large → the rest two per row
+// A series page:    title → text → first picture/video large → its works two per row
+// The Artwork page: title → all works and series, two per row
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import Blocks from '../components/Blocks.astro';
+import Media from '../components/Media.astro';
 import ChildGrid from '../components/ChildGrid.astro';
 import { allPages, childrenOf, parentOf, url, type Page } from '../lib';
 
 export async function getStaticPaths() {
   const pages = await allPages();
-  return pages.filter((p) => p.data.slug !== 'home').map((page) => ({ params: { slug: page.data.slug }, props: { page, pages } }));
+  return pages
+    .filter((p) => p.data.slug !== 'home')
+    .map((page) => ({ params: { slug: page.data.slug }, props: { page, pages } }));
 }
 
 const { page, pages } = Astro.props as { page: Page; pages: Page[] };
 const { slug, title, media, year, content } = page.data;
-const { Content } = await render(page);
+const { Content } = await render(page);   // the Markdown text below the front matter
+
+const [first, ...rest] = content;
+const isSeries = childrenOf(pages, slug).length > 0;
+
+// « Prev · Up · Next » between works that share a parent.
 const parentSlug = parentOf(slug);
 const parent = pages.find((p) => p.data.slug === parentSlug);
 const siblings = parentSlug ? childrenOf(pages, parentSlug) : [];
 const i = siblings.indexOf(page);
-const prev = siblings[i - 1], next = siblings[i + 1];
-const hasSide = page.body?.trim().length > 0;
-// "For more information see <series>" — only for works inside a series.
-const series = parent && parentOf(parentSlug) ? parent : undefined;
+const prev = siblings[i - 1];
+const next = siblings[i + 1];
 ---
 <Base title={title} section={slug.split('/')[0]}>
+  <header class="page-title">
+    <h1>{title}</h1>
+    {(media || year) && <p class="details">{[media, year].filter(Boolean).join(', ')}</p>}
+  </header>
+
+  <div class="text"><Content /></div>
+
+  {first && <Media item={first} alt={title} large />}
+
+  {isSeries || slug === 'works'
+    ? <ChildGrid pages={pages} slug={slug} />
+    : rest.length > 0 && (
+        <div class="two-col">
+          {rest.map((item) => <Media item={item} alt={title} />)}
+        </div>
+      )}
+
   {parent && (
     <nav class="pager">
       <span>{prev && <a href={url(prev.data.slug)}>« Prev</a>}</span>
       <a href={url(parentSlug)}>Up</a>
       <span class="next">{next && <a href={url(next.data.slug)}>Next »</a>}</span>
     </nav>
-  )}
-  <div class="project-info">
-    <h1>{title}</h1>
-    {media && <div class="media">{media}</div>}
-    {year && <div class="year">{year}</div>}
-  </div>
-  <hr class="divider" />
-  <ChildGrid pages={pages} slug={slug} />
-  {(content.length > 0 || hasSide) && (
-    <main class:list={['work', { 'no-side': !hasSide }]}>
-      <section class="work-main"><Blocks blocks={content} title={title} wide={!hasSide} /></section>
-      {hasSide && (
-        <aside class="work-side prose">
-          <Content />
-          {series && <p class="series-link">For more information see <a href={url(series.data.slug)}>{series.data.title}</a></p>}
-        </aside>
-      )}
-    </main>
   )}
 </Base>

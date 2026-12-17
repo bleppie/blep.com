@@ -7,7 +7,6 @@ year: 2002
 thumb: "./prototubeMed.jpg"
 content:
   - image: "./_files_8513_6858_2274_prototubeMed_jpg-prototubeMed.jpg"
-    half: true
 ---
 
 In *Prototube Jr,* a vertical row of LEDs spins around a central axis. At high speeds, the LEDs form the illusion of a cylinder of light. The light patterns are organic and inviting, but the spinning hardware is quite scary.

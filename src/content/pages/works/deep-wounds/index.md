@@ -7,19 +7,18 @@ year: 2006
 thumb: "./Deep-Wounds-222.jpg"
 content:
   - vimeo: "91962"
-  - gallery:
-      - image: "./Deep-Wounds-330.jpg"
-        caption: "Photo by Kris Snibbe"
-      - image: "./Deep-Wounds-226.jpg"
-        caption: "Photo by Kris Snibbe"
-      - image: "./Deep-Wounds-251.jpg"
-        caption: "Photo by Kris Snibbe"
-      - image: "./Deep-Wounds-Aldrich-22.jpg"
-        caption: "Uncovering detail"
-      - image: "./Deep-Wounds-Aldrich-06.jpg"
-        caption: "Aldrich Museum of Contemporary Art"
-      - image: "./Deep-Wounds-Aldrich-05.jpg"
-        caption: "Aldrich Museum of Contemporary Art"
+  - image: "./Deep-Wounds-330.jpg"
+    caption: "Photo by Kris Snibbe"
+  - image: "./Deep-Wounds-226.jpg"
+    caption: "Photo by Kris Snibbe"
+  - image: "./Deep-Wounds-251.jpg"
+    caption: "Photo by Kris Snibbe"
+  - image: "./Deep-Wounds-Aldrich-22.jpg"
+    caption: "Uncovering detail"
+  - image: "./Deep-Wounds-Aldrich-06.jpg"
+    caption: "Aldrich Museum of Contemporary Art"
+  - image: "./Deep-Wounds-Aldrich-05.jpg"
+    caption: "Aldrich Museum of Contemporary Art"
 ---
 
 Commissioned by the Office for the Arts at Harvard University, *Deep Wounds* is a large-scale, interactive installation that uses the campus's historic Memorial Hall to explore unfinished healing and reconciliation
