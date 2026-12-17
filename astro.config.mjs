@@ -18,6 +18,20 @@ function rehypeBase() {
   return (tree) => { if (base) walk(tree); };
 }
 
+// Open links to other websites, and PDFs, in a new browser tab.
+// (Links to pages on this site open in the same tab as usual.)
+function rehypeNewTab() {
+  const opensInNewTab = (href) => /^https?:\/\//.test(href) || /\.pdf$/i.test(href);
+  const walk = (node) => {
+    if (node.type === 'element' && node.tagName === 'a' && opensInNewTab(String(node.properties?.href || ''))) {
+      node.properties.target = '_blank';
+      node.properties.rel = 'noopener';
+    }
+    node.children?.forEach(walk);
+  };
+  return walk;
+}
+
 const oldDesignResearchPages = [
   '/rd/', '/rd/all/', '/rd/asrt-body-assembly/', '/rd/asrt-timeline/', '/rd/brown-framework/',
   '/rd/design-blocks/', '/rd/future-music-blender/', '/rd/iballs/', '/rd/junkyard-jumbotron/',
@@ -29,7 +43,7 @@ export default defineConfig({
   site: 'https://www.blep.com',
   base: base || '/',
   trailingSlash: 'always',
-  markdown: { rehypePlugins: [rehypeBase] },
+  markdown: { rehypePlugins: [rehypeBase, rehypeNewTab] },
   redirects: {
     // The old "All" page was a duplicate of the Artwork page.
     '/works/all/': `${base}/works/`,

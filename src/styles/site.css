@@ -31,6 +31,10 @@
      Pictures are cropped to these shapes so every row lines up. */
   --tile-shape:   3 / 2;     /* an artwork */
   --series-shape: 3 / 1;     /* a series (full width) */
+
+  /* On an artwork page, how pictures fit their box:
+     contain = shrink to fit, page color fills the gaps;  cover = crop to fill */
+  --artwork-picture-fit: contain;
 }
 
 /* Alternatives to try — paste one over the color lines above.
@@ -129,6 +133,8 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0; }
   object-fit: cover;                /* crop to the shape instead of squashing */
   background: var(--placeholder);
 }
+/* Pictures on an artwork page (not links to other pages) */
+.two-col .media img { object-fit: var(--artwork-picture-fit); background: var(--background); }
 .two-col .wide { grid-column: 1 / -1; }   /* a series spans both columns */
 .two-col .wide img { aspect-ratio: var(--series-shape); }
 .tile .caption { color: var(--text); font-size: 16px; }
